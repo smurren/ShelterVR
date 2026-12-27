@@ -1,14 +1,16 @@
-# Build and run ShelterVR 1.0.1
+# ShelterVR v1.0.1 development build guide
+
+**Building the current release?** Get **Source code (zip)** from the [v1.0.0 release](https://github.com/smurren/ShelterVR/releases/tag/v1.0.0) and follow the [matching build guide](https://github.com/smurren/ShelterVR/blob/v1.0.0/docs/build.md).
 
 **Development status** — The original 1.0.1 candidate was withdrawn after a Microsoft Defender detection. These instructions describe the source workflow for future qualification. There is no approved 1.0.1 download. Keep normal security protections enabled and stop if Windows flags a file.
 
-This guide takes you from the public source to a working VR installation. You'll compile both `ShelterVR.exe` and `ShelterVR Maintenance.exe` locally. You can skip the prebuilt ShelterVR download entirely.
+The `main` branch contains development work for v1.0.1. The steps below document how the launcher and maintenance app are built for review. Do not run an unqualified build.
 
-The build uses third-party tools and libraries, including prebuilt OpenVR and Mono.Cecil binaries. You'll get them directly from their publishers below. To review the build before running it, start with [build.ps1](../build.ps1), the [pinned inputs](../input/pins.json) and the [toolchain script](../tools/g2a/Toolchain.ps1).
+The build uses third-party tools and libraries, including prebuilt OpenVR and Mono.Cecil binaries. You'll get them directly from their publishers below. To review the standalone build, start with [build.ps1](https://github.com/smurren/ShelterVR/blob/main/build.ps1), the [pinned inputs](https://github.com/smurren/ShelterVR/blob/main/input/pins.json) and the [toolchain script](https://github.com/smurren/ShelterVR/blob/main/tools/g2a/Toolchain.ps1).
 
 ## 1. Get the source and prerequisites
 
-1. On the [v1.0.1 release page](https://github.com/smurren/ShelterVR/releases/tag/v1.0.1), download **Source code (zip)**. The similarly named `ShelterVR-1.0.1-windows.zip` is the prebuilt player package.
+1. To inspect the development source, open [ShelterVR on GitHub](https://github.com/smurren/ShelterVR/tree/main) and choose **Code → Download ZIP**. This gives you a snapshot of `main`. For release qualification, use a clean checkout of the reviewed commit as described under [Distribution qualification](#distribution-qualification).
 2. Extract the source to a short, writable path outside the game folder, such as `C:\src\ShelterVR`. Avoid commas in the path because the compiler uses them to separate resource names. Find the folder containing `build.ps1` and `README.md`. That's the **source folder** for the rest of this guide.
 3. Install the original Windows Steam version of Shelter (2013), build `2429448`. In Steam, right-click Shelter and choose **Manage → Browse local files**. Keep the path to the folder containing `Shelter.exe` handy.
 4. Use 64-bit Windows PowerShell 5.1 with the .NET Framework 3.5 and 4.x C# compilers installed. The older compiler targets Shelter's Unity runtime. To play, you'll also need [the usual VR requirements](../README.md#requirements).
@@ -60,13 +62,15 @@ The script checks 57 original game files, verifies the dependencies, extracts LL
 local\release-<unique ID>\ShelterVR-1.0.1-windows.zip
 ```
 
-The same folder contains the ZIP's `.sha256` and `.build.json` files. You only need the ZIP to play. Leave the intermediate files in the build folder.
+The same folder contains the ZIP's `.sha256` and `.build.json` files. Keep these and the intermediate files for verification. A successful build alone does not qualify the ZIP for play or distribution.
 
-If Windows marks the downloaded scripts as blocked, review the source first. If you trust it, right-click the downloaded source ZIP, select **Properties → Unblock** if available, then extract it again to a fresh folder and repeat the setup. If your computer restricts running local scripts, follow your administrator's policy.
+If Windows blocks a script, stop and follow your administrator's policy.
 
 If a file check fails, confirm the Steam build, dependency versions and file locations above. If PowerShell cannot find `build.ps1`, check that you're in the folder containing that file.
 
-## 4. Play your build
+## 4. Installation after qualification
+
+These steps apply only after release qualification is complete. For play today, use [v1.0.0](https://github.com/smurren/ShelterVR/blob/v1.0.0/README.md).
 
 1. Find the ZIP at the path printed by the build. Extract **that entire ZIP** to a fresh writable folder outside the source tree, Steam and Program Files, such as `C:\Games\ShelterVR-Local`.
 2. Start SteamVR and wait for your headset to be ready.
@@ -120,7 +124,7 @@ Only the ZIP, its `.sha256` and its `.build.json` are distribution files. Keep `
 
 For an offline tooling check, run `& .\tests\release.ps1` in Windows PowerShell from the source root. It uses text fixtures only. To recheck an archive against an independently retained, approved build record, dot-source `. .\tools\g6\Release.ps1` and call `Assert-ReleaseArchive $zipPath (Get-Content -Raw -LiteralPath $approvedRecordPath | ConvertFrom-Json)` with absolute paths. Keep the detached checksum beside the ZIP.
 
-The published SHA-256 checksum identifies the exact Windows ZIP distributed with the release. Your own ZIP may have a different hash because legacy compilers can generate different timestamps and module IDs.
+When a release is published, its SHA-256 checksum identifies the exact Windows ZIP distributed with it. Your own ZIP may have a different hash because legacy compilers can generate different timestamps and module IDs.
 
 The accompanying `.build.json` identifies the packaged files and dependencies by version or hash. The build reads the nine default bindings in `tools/g3/pad-actions.json`, checks their controller types and embeds the manifest and all nine profiles in the launcher. The generated `prepared.txt` lists 71 files. The first launch or update prepares those files in the separate game copy.
 

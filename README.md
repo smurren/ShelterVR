@@ -2,13 +2,17 @@
 
 ShelterVR is a free, open-source third-person VR mod for [Shelter](https://store.steampowered.com/app/244710/Shelter/) (2013) by Might and Delight. It supports all five campaign chapters and Nurture.
 
-**[Download ShelterVR for Windows](https://github.com/smurren/ShelterVR/releases/latest)** · [Installation](#installation) · [Controls](#controls) · [Build it yourself](docs/build.md)
+**Current release — v1.0.0**
+
+[Download ShelterVR](https://github.com/smurren/ShelterVR/releases/tag/v1.0.0) · [Installation and controls](https://github.com/smurren/ShelterVR/blob/v1.0.0/README.md)
+
+I'm currently working on v1.0.1, which adds expanded VR controller support and an optional camera tint toggle. The controls described below reflect the upcoming update.
 
 ## Features
 
 - Look around independently of the third-person camera with stereoscopic rendering and positional and rotational head tracking.
 - See menus, loading transitions, prompts and end credits in the headset.
-- Play with a gamepad, keyboard and mouse, or SteamVR motion controllers with nine default layouts.
+- Play with a gamepad, keyboard and mouse, or SteamVR motion controllers. The upcoming v1.0.1 update expands support to nine default layouts.
 - Launch a separate VR copy while keeping the original Steam installation intact.
 
 ## Requirements
@@ -20,7 +24,7 @@ ShelterVR is a free, open-source third-person VR mod for [Shelter](https://store
 
 ## Installation
 
-1. Download `ShelterVR-1.0.1-windows.zip` from [GitHub Releases](https://github.com/smurren/ShelterVR/releases/tag/v1.0.1).
+1. Follow **Download ShelterVR** above and choose `ShelterVR-1.0.0-windows.zip` from the v1.0.0 release assets.
 2. Extract the entire ZIP into a writable folder outside Steam and Program Files, such as `C:\Games\ShelterVR`.
 3. Close Shelter. Start SteamVR and wait for your headset to be ready.
 4. Double-click **ShelterVR.exe** and face forward as the title appears.
@@ -48,9 +52,11 @@ Use Shelter’s original keyboard and mouse controls during play. In menus, use 
 | Pause / resume | Menu | Options |
 | Recenter | Hold both stick buttons | Hold L3 + R3 |
 
-Press **F4** during play to toggle Shelter's original camera tint. It starts off each time you launch the game. Your choice lasts until you quit. The tint follows each eye and can make some scenes look brighter.
+**Coming in v1.0.1** — Press **F4** during play to toggle Shelter's original camera tint. It starts off each time you launch the game. Your choice lasts until you quit. The tint follows each eye and can make some scenes look brighter.
 
 ### VR Motion Controllers
+
+The layouts below are coming in **v1.0.1**. For the current download, see the [v1.0.0 controls](https://github.com/smurren/ShelterVR/blob/v1.0.0/README.md#controls).
 
 Use both controllers together like a gamepad. Use the left stick to move, navigate menus and adjust sliders. Turn the camera and adjust its height with the right stick. **Vive wands** use the trackpads instead. Pull the left trigger to sneak or the right trigger to run.
 
@@ -72,7 +78,7 @@ Use Confirm to interact, pick up food or drop it. Back also dismisses the credit
 
 **Testing coverage.** PS VR2 Sense is the only VR controller pair tested on hardware during development. The updated Sense profile still needs a headset check. The other eight layouts have been checked offline only. If something doesn’t work, please [report the controller model, button and result](https://github.com/smurren/ShelterVR/issues).
 
-While ShelterVR is running, open SteamVR Settings, choose **Controllers > Manage Controller Bindings**, select the running game and edit a custom layout. If you use a personal layout from v1.0.0, switch to the new default or add **Pause / resume** and **Recenter** to your layout. The Sense Options shortcut works separately.
+While ShelterVR is running, open SteamVR Settings, choose **Controllers > Manage Controller Bindings**, select the running game and edit a custom layout. When you update to v1.0.1, switch to the new default or add **Pause / resume** and **Recenter** to your existing layout. The Sense Options shortcut works separately.
 
 ## Saves and settings
 
@@ -93,8 +99,8 @@ The window closes automatically on success. To remove ShelterVR entirely, move *
 
 ## Compatibility and known limitations
 
-- Tested on PS VR2 through SteamVR at 120 Hz. Performance varies with your hardware, the scene and SteamVR resolution. Other headsets and refresh rates have limited test coverage.
-- Tested controllers include Xbox Elite Series 2, DualShock 4 (USB), DualSense (USB) and PS VR2 Sense. SteamVR drivers can expose different button names or select an older personal binding. Check the selected layout if a control is missing.
+- v1.0.0 was tested on PS VR2 through SteamVR at 120 Hz. Performance varies with your hardware, the scene and SteamVR resolution. Other headsets and refresh rates have limited test coverage.
+- Controllers tested with v1.0.0 include Xbox Elite Series 2, DualShock 4 (USB), DualSense (USB) and PS VR2 Sense. SteamVR drivers can expose different button names or select an older personal binding. Check the selected layout if a control is missing.
 - Fine detail in distant foliage can change with viewing angle. Some players may notice softer detail while turning their head.
 
 ## Troubleshooting
@@ -106,7 +112,7 @@ The window closes automatically on success. To remove ShelterVR entirely, move *
 
 ## Building from source
 
-You can build and run ShelterVR without downloading our executables. The [step-by-step build guide](docs/build.md) walks you through getting the source, preparing the dependencies and launching the copy you compiled. You'll still need the Steam game and SteamVR.
+To compile the current release yourself, follow the [v1.0.0 build guide](https://github.com/smurren/ShelterVR/blob/v1.0.0/docs/build.md). You'll still need the Steam game and SteamVR. The [development guide](docs/build.md) covers the upcoming v1.0.1 source, which is still under review.
 
 ## Credits and license
 
