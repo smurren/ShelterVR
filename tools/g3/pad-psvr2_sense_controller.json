@@ -1,12 +1,12 @@
 {
-    "controller_type":  "psvr2_sense_controller",
+    "controller_type":  "playstation_vr2_sense",
     "name":  "Shelter VR",
     "description":  "Shelter controller actions",
     "bindings":  {
                      "/actions/shelter":  {
                                               "sources":  [
                                                               {
-                                                                  "path":  "/user/hand/left/input/joystick",
+                                                                  "path":  "/user/hand/left/input/left_stick",
                                                                   "mode":  "joystick",
                                                                   "inputs":  {
                                                                                  "click":  {
@@ -18,7 +18,7 @@
                                                                              }
                                                               },
                                                               {
-                                                                  "path":  "/user/hand/right/input/joystick",
+                                                                  "path":  "/user/hand/right/input/right_stick",
                                                                   "mode":  "joystick",
                                                                   "inputs":  {
                                                                                  "click":  {
@@ -66,7 +66,7 @@
                                                                              }
                                                               },
                                                               {
-                                                                  "path":  "/user/hand/left/input/trigger",
+                                                                  "path":  "/user/hand/left/input/l2",
                                                                   "mode":  "trigger",
                                                                   "inputs":  {
                                                                                  "pull":  {
@@ -75,7 +75,7 @@
                                                                              }
                                                               },
                                                               {
-                                                                  "path":  "/user/hand/right/input/trigger",
+                                                                  "path":  "/user/hand/right/input/r2",
                                                                   "mode":  "trigger",
                                                                   "inputs":  {
                                                                                  "pull":  {
@@ -84,7 +84,7 @@
                                                                              }
                                                               },
                                                               {
-                                                                  "path":  "/user/hand/left/input/grip",
+                                                                  "path":  "/user/hand/left/input/l1",
                                                                   "mode":  "button",
                                                                   "inputs":  {
                                                                                  "click":  {
@@ -93,7 +93,7 @@
                                                                              }
                                                               },
                                                               {
-                                                                  "path":  "/user/hand/right/input/grip",
+                                                                  "path":  "/user/hand/right/input/r1",
                                                                   "mode":  "button",
                                                                   "inputs":  {
                                                                                  "click":  {

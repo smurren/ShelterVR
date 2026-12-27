@@ -58,8 +58,8 @@ internal static class Portable
 
     internal static string CheckRuntime(string expected)
     {
-        return RunScript("param($expectedIdentity)\n$ErrorActionPreference='Stop'\n" +
-            Text("readiness") + "\nGet-ReadyIdentity $expectedIdentity", expected);
+        string report;
+        return ShelterVR.Readiness.RuntimeObserver.Check(expected, out report);
     }
 
     internal static void Plain(string path)

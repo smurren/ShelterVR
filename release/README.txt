@@ -1,4 +1,4 @@
-ShelterVR 1.0.0 for Windows
+ShelterVR 1.0.1 for Windows
 
 Play Shelter's five chapters and Nurture in third-person VR. Look around
 independently of the game camera. Menus and credits use a virtual screen.
@@ -8,7 +8,7 @@ supported Windows build is 2429448. The launcher uses the Windows desktop
 .NET Framework and Windows PowerShell 5.1 components. No SDK or compiler
 is needed. Keep Steam and SteamVR installed and up to date.
 
-1. Extract ShelterVR-1.0.0-windows.zip into a writable local folder
+1. Extract ShelterVR-1.0.1-windows.zip into a writable local folder
    outside Steam and Program Files, such as C:\Games\ShelterVR.
    Allow 700 MiB free for preparation plus room for saves and logs.
 2. Close Shelter. Start SteamVR and wait for your headset to be ready.
@@ -19,19 +19,42 @@ is needed. Keep Steam and SteamVR installed and up to date.
 
 Controls
 
-Use Xbox, DualShock 4, DualSense, PS VR2 Sense or keyboard and mouse.
-Keep the game focused. Release both sticks and triggers when switching.
-Use the D-pad or left stick for menus, or arrows, Enter and Escape.
-Move the mouse over the game window to use the pointer.
+Keep the game focused and release the controls when switching devices.
+Face forward and hold the listed recenter control for about 0.65 seconds.
+F4 toggles the original camera tint during play. It starts off each time
+you launch and lasts only for that session.
+F3 also recenters. F8 switches to desktop view until restart.
 
-Move with the left stick. Use the right stick to turn the camera and adjust
-its height. Use A or Cross to confirm and interact, B or Circle to go back.
-Left trigger sneaks and right trigger runs. Use Menu or Options to pause.
-On PS VR2 Sense tap right Options for the menu. Holding it keeps the
-headset's own reset behavior. Hold both stick
-clicks for 0.65 seconds or press F3 to recenter the game. F8 returns to
-desktop view until you restart. Use the original keyboard and mouse
-controls in gameplay. Content > Nurture uses the original real-time clock.
+Keyboard, mouse and gamepads
+Use the original keyboard and mouse controls. Navigate menus with arrows,
+Enter and Escape, or point and click. On a gamepad use the left stick or
+D-pad for menus. A / Cross confirms, interacts and picks up or drops food. B / Circle goes back.
+Menu / Options pauses and resumes. Hold both stick buttons to recenter.
+
+Gamepads and VR controllers
+Move with the left stick and use the right stick to turn and adjust camera
+height. The left trigger sneaks and the right trigger runs. VR controllers
+work together as a gamepad. Use the left stick for menus and sliders. On Vive wands
+use the trackpads instead of sticks.
+
+VR controller          Confirm     Back        Pause          Recenter
+PS VR2 Sense           R Cross     R Circle    Tap R Options  L3 + R3
+Quest / Oculus Touch   A           B           Y              X
+Valve Index            R A         R B         L B            L A
+Steam Frame            A           B           R Menu         L View
+Vive wands             R grip      L grip      R menu         L menu
+Vive Cosmos            A           B           Y              X
+Vive Focus 3           A           B           Y              X
+Windows Mixed Reality  R grip      L grip      R menu         L menu
+Pico                   A           B           Y              X
+
+L means left and R means right. Hold both stick buttons to recenter on
+any stick layout. Holding Sense Options keeps the headset's own reset.
+Sense was tested in v1.0.0. Its updated layout awaits a hardware check.
+The other eight VR defaults have not been tested on their respective devices.
+If you customized a previous layout, select the new default in SteamVR
+or add Pause and Recenter to your layout. Sense Options works separately.
+Content > Nurture uses the original real-time clock.
 
 Your progress
 

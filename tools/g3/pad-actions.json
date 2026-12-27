@@ -1,80 +1,138 @@
 {
-    "action_sets":  [
-                        {
-                            "usage":  "leftright",
-                            "name":  "/actions/shelter"
-                        }
-                    ],
-    "actions":  [
-                    {
-                        "requirement":  "optional",
-                        "name":  "/actions/shelter/in/walk",
-                        "type":  "vector2"
-                    },
-                    {
-                        "requirement":  "optional",
-                        "name":  "/actions/shelter/in/orbit",
-                        "type":  "vector2"
-                    },
-                    {
-                        "requirement":  "optional",
-                        "name":  "/actions/shelter/in/leftclick",
-                        "type":  "boolean"
-                    },
-                    {
-                        "requirement":  "optional",
-                        "name":  "/actions/shelter/in/rightclick",
-                        "type":  "boolean"
-                    },
-                    {
-                        "requirement":  "optional",
-                        "name":  "/actions/shelter/in/ok",
-                        "type":  "boolean"
-                    },
-                    {
-                        "requirement":  "optional",
-                        "name":  "/actions/shelter/in/back",
-                        "type":  "boolean"
-                    },
-                    {
-                        "requirement":  "optional",
-                        "name":  "/actions/shelter/in/square",
-                        "type":  "boolean"
-                    },
-                    {
-                        "requirement":  "optional",
-                        "name":  "/actions/shelter/in/triangle",
-                        "type":  "boolean"
-                    },
-                    {
-                        "requirement":  "optional",
-                        "name":  "/actions/shelter/in/slow",
-                        "type":  "vector1"
-                    },
-                    {
-                        "requirement":  "optional",
-                        "name":  "/actions/shelter/in/fast",
-                        "type":  "vector1"
-                    },
-                    {
-                        "requirement":  "optional",
-                        "name":  "/actions/shelter/in/leftgrip",
-                        "type":  "boolean"
-                    },
-                    {
-                        "requirement":  "optional",
-                        "name":  "/actions/shelter/in/rightgrip",
-                        "type":  "boolean"
-                    }
-                ],
-    "default_bindings":  [
-                             {
-                                 "controller_type":  "oculus_touch",
-                                 "binding_url":  "pad-oculus_touch.json"
-                             },
-                             {
-                                 "controller_type":  "psvr2_sense_controller",
-                                 "binding_url":  "pad-psvr2_sense_controller.json"
-                             }
-                         ]
+  "action_sets": [
+    {
+      "usage": "leftright",
+      "name": "/actions/shelter"
+    }
+  ],
+  "actions": [
+    {
+      "requirement": "optional",
+      "name": "/actions/shelter/in/walk",
+      "type": "vector2"
+    },
+    {
+      "requirement": "optional",
+      "name": "/actions/shelter/in/orbit",
+      "type": "vector2"
+    },
+    {
+      "requirement": "optional",
+      "name": "/actions/shelter/in/leftclick",
+      "type": "boolean"
+    },
+    {
+      "requirement": "optional",
+      "name": "/actions/shelter/in/rightclick",
+      "type": "boolean"
+    },
+    {
+      "requirement": "optional",
+      "name": "/actions/shelter/in/ok",
+      "type": "boolean"
+    },
+    {
+      "requirement": "optional",
+      "name": "/actions/shelter/in/back",
+      "type": "boolean"
+    },
+    {
+      "requirement": "optional",
+      "name": "/actions/shelter/in/square",
+      "type": "boolean"
+    },
+    {
+      "requirement": "optional",
+      "name": "/actions/shelter/in/triangle",
+      "type": "boolean"
+    },
+    {
+      "requirement": "optional",
+      "name": "/actions/shelter/in/slow",
+      "type": "vector1"
+    },
+    {
+      "requirement": "optional",
+      "name": "/actions/shelter/in/fast",
+      "type": "vector1"
+    },
+    {
+      "requirement": "optional",
+      "name": "/actions/shelter/in/leftgrip",
+      "type": "boolean"
+    },
+    {
+      "requirement": "optional",
+      "name": "/actions/shelter/in/rightgrip",
+      "type": "boolean"
+    },
+    {
+      "requirement": "optional",
+      "name": "/actions/shelter/in/pause",
+      "type": "boolean"
+    },
+    {
+      "requirement": "optional",
+      "name": "/actions/shelter/in/recenter",
+      "type": "boolean"
+    }
+  ],
+  "default_bindings": [
+    {
+      "controller_type": "oculus_touch",
+      "binding_url": "pad-oculus_touch.json"
+    },
+    {
+      "controller_type": "playstation_vr2_sense",
+      "binding_url": "pad-psvr2_sense_controller.json"
+    },
+    {
+      "controller_type": "knuckles",
+      "binding_url": "pad-knuckles.json"
+    },
+    {
+      "controller_type": "frame_controller",
+      "binding_url": "pad-frame_controller.json"
+    },
+    {
+      "controller_type": "vive_controller",
+      "binding_url": "pad-vive_controller.json"
+    },
+    {
+      "controller_type": "vive_cosmos_controller",
+      "binding_url": "pad-vive_cosmos_controller.json"
+    },
+    {
+      "controller_type": "vive_focus3_controller",
+      "binding_url": "pad-vive_focus3_controller.json"
+    },
+    {
+      "controller_type": "holographic_controller",
+      "binding_url": "pad-holographic_controller.json"
+    },
+    {
+      "controller_type": "pico_controller",
+      "binding_url": "pad-pico_controller.json"
+    }
+  ],
+  "localization": [
+    {
+      "language_tag": "en_US",
+      "/actions/shelter": "ShelterVR",
+      "/actions/shelter/in/walk": "Move / navigate",
+      "/actions/shelter/in/orbit": "Turn / camera height",
+      "/actions/shelter/in/leftclick": "Left stick click",
+      "/actions/shelter/in/rightclick": "Right stick click",
+      "/actions/shelter/in/ok": "Confirm / interact",
+      "/actions/shelter/in/back": "Back / dismiss credits",
+      "/actions/shelter/in/square": "Gamepad X / Square",
+      "/actions/shelter/in/triangle": "Gamepad Y / Triangle",
+      "/actions/shelter/in/slow": "Sneak",
+      "/actions/shelter/in/fast": "Run",
+      "/actions/shelter/in/leftgrip": "Gamepad left bumper",
+      "/actions/shelter/in/rightgrip": "Gamepad right bumper",
+      "/actions/shelter/in/pause": "Pause / resume",
+      "/actions/shelter/in/recenter": "Recenter (hold 0.65 s)"
+    }
+  ]
 }

@@ -283,7 +283,9 @@ namespace ShelterVR.G1B
             if(pick!=ownerSlot){
                 oldEdgeReset=true;
                 ownerSlot=pick;
-                held=pressed=released=direction=0;chordReleased=false;chordSince=-1;recenter=false;
+                // A previously neutral VR pair can recenter as its first input.
+                // The timer never carries over from the old controller.
+                held=pressed=released=direction=0;chordReleased=pick==3 && ready[3];chordSince=-1;recenter=false;
                 repeatAt=0;
                 Evidence.Write("G4B input source={0} frame={1}",pick,frame);
             }

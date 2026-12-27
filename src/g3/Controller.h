@@ -63,9 +63,12 @@ inline State pair(const VRControllerState_t& l,const VRControllerState_t& r,bool
 // Stable handles last only for the current session.
 static VR_IVRInput_FnTable* input;
 static VRActiveActionSet_t set;
-static VRActionHandle_t actions[12];
+enum Action { Walk, Orbit, LeftClick, RightClick, Ok, Back, Square, Triangle,
+              Slow, Fast, LeftGrip, RightGrip, Pause, Recenter, ActionCount };
+static VRActionHandle_t actions[ActionCount];
 static VRInputValueHandle_t hands[2];
 inline void bind(VR_IVRInput_FnTable* table,wchar_t* path,FILE* log){
+    input=nullptr;
     wchar_t* leaf=wcsrchr(path,L'\\');
     if(!leaf || leaf-path+19>=MAX_PATH)return;
     wcscpy(leaf+1,L"pad-actions.json");
@@ -74,11 +77,12 @@ inline void bind(VR_IVRInput_FnTable* table,wchar_t* path,FILE* log){
     int code=table->SetActionManifestPath(manifest);
     if(log)fprintf(log,"G4B manifest result=%d\n",code);
     if(code || table->GetActionSetHandle(const_cast<char*>("/actions/shelter"),&set.ulActionSet))return;
-    const char* names[]={"walk","orbit","leftclick","rightclick","ok","back","square","triangle","slow","fast","leftgrip","rightgrip"};
-    for(int i=0;i<12;i++){
+    const char* names[]={"walk","orbit","leftclick","rightclick","ok","back","square","triangle","slow","fast","leftgrip","rightgrip","pause","recenter"};
+    static_assert(sizeof(names)/sizeof(names[0])==ActionCount,"Action list mismatch");
+    for(int i=0;i<ActionCount;i++){
         char key[80];
         snprintf(key,sizeof(key),"/actions/shelter/in/%s",names[i]);
-        if(table->GetActionHandle(key,&actions[i])||!actions[i])return;
+        if(table->GetActionHandle(key,&actions[i]))actions[i]=0;
     }
     char left[]="/user/hand/left",right[]="/user/hand/right";
     if(table->GetInputSourceHandle(left,hands)||table->GetInputSourceHandle(right,hands+1)||
@@ -86,25 +90,47 @@ inline void bind(VR_IVRInput_FnTable* table,wchar_t* path,FILE* log){
     input=table;
     if(log)fprintf(log,"G4B action handles ready\n");
 }
-inline bool readPair(VRControllerState_t& left,VRControllerState_t& right){
+// Missing optional bindings stay neutral. Read the whole set once, then
+// route by action. Back can be on either hand (left grip on wand layouts).
+inline bool readPair(VRControllerState_t& left,VRControllerState_t& right,bool& pause){
+    left={};right={};pause=false;
     if(!input||input->UpdateActionState(&set,sizeof(set),1))return false;
-    const int sides[]={0,1,0,1,1,1,0,0,0,1,0,1};
-    const unsigned bit[]={0,0,32,32,7,1,7,1,0,0,2,2};
-    for(int i=0;i<12;i++){
-        int side=sides[i];
-        auto& hand=side?right:left;
-        if(i<2||i==8||i==9){
+    bool active=false;
+    for(int i=0;i<ActionCount;i++){
+        if(!actions[i])continue;
+        if(i==Walk || i==Orbit || i==Slow || i==Fast){
+            const int side=(i==Orbit || i==Fast)?1:0;
+            const bool speed=i==Slow || i==Fast;
             InputAnalogActionData_t v{};
-            if(input->GetAnalogActionData(actions[i],&v,sizeof(v),hands[side])||!v.bActive)return false;
-            if(!(v.x>=-1 && v.x<=1 && v.y>=-1 && v.y<=1))return false;
-            hand.rAxis[i<2?0:1]={v.x,v.y};
-        }else{
-            InputDigitalActionData_t v{};
-            if(input->GetDigitalActionData(actions[i],&v,sizeof(v),hands[side])||!v.bActive)return false;
-            if(v.bState)hand.ulButtonPressed|=1ULL<<bit[i];
+            if(input->GetAnalogActionData(actions[i],&v,sizeof(v),hands[side])||!v.bActive)continue;
+            if(!(v.x>=-1 && v.x<=1 && v.y>=-1 && v.y<=1))continue;
+            (side?right:left).rAxis[speed?1:0]={v.x,v.y};
+            active=true;
+            continue;
+        }
+        InputDigitalActionData_t v{};
+        // Zero is OpenVR's unrestricted source. The binding selects the hand.
+        if(input->GetDigitalActionData(actions[i],&v,sizeof(v),0)||!v.bActive)continue;
+        active=true;
+        if(!v.bState)continue;
+        switch(i){
+            case Ok:         right.ulButtonPressed|=1ULL<<7;break;
+            case Back:       right.ulButtonPressed|=2;break;
+            case Square:     left.ulButtonPressed|=1ULL<<7;break;
+            case Triangle:   left.ulButtonPressed|=2;break;
+            case LeftGrip:   left.ulButtonPressed|=4;break;
+            case RightGrip:  right.ulButtonPressed|=4;break;
+            case LeftClick:  left.ulButtonPressed|=1ULL<<32;break;
+            case RightClick: right.ulButtonPressed|=1ULL<<32;break;
+            case Pause:      pause=true;break;
+            case Recenter:
+                // Reuse the existing timed L3 + R3 path for a single button.
+                left.ulButtonPressed|=1ULL<<32;
+                right.ulButtonPressed|=1ULL<<32;
+                break;
         }
     }
-    return true;
+    return active;
 }
 struct Options {
     DWORD edge,last,release;

@@ -197,9 +197,9 @@ namespace ShelterVR.G1B
             }
             if (!interfaceMode && initialized && !stopped && !suspended && f3 && Input.GetKeyDown(KeyCode.F3)) recenter = true;
             if (!initialized || stopped || !desktop || suspended || unfocused) return;
-            if (interfaceMode && !Timeline.Recording) return;
             bool changed = false;
             if (f4 && tint && Input.GetKeyDown(KeyCode.F4)) { showTint = !showTint; changed = true; }
+            if (interfaceMode && !Timeline.Recording) return;
             if (!motionControl && resolution == 100 && pairs > 0 && phase == Phase.Idle)
             {
                 if (f5 && Input.GetKeyDown(KeyCode.F5)) StartComparison();

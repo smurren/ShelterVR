@@ -151,11 +151,13 @@ static int sample(SystemTable* sys,FILE* log,int* dst,int eligible){
         mask|=8;
     }
     VRControllerState_t l{},r{};
-    bool valid=sys && sys->IsInputAvailable() && readPair(l,r);
+    bool pause=false;
+    bool valid=sys && sys->IsInputAvailable() && readPair(l,r,pause);
     if(valid!=pairReady && log)fprintf(log,"G4B paired actions=%d\n",valid);
     pairReady=valid;
     if(!valid){options={};return mask;}
-    State s=pair(l,r,options.consume(now));
+    const bool optionsTap=options.consume(now);
+    State s=pair(l,r,optionsTap || pause);
     memcpy(dst+12,&s,sizeof(s));return mask|4;
 }
 }
