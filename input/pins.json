@@ -1,0 +1,41 @@
+{
+    "sources":  [
+                    "src/g1b/Observer.cs",
+                    "src/g1b/WindowedDisplay.cs",
+                    "src/g1b/WindowSizing.cs",
+                    "src/g1c/VisibilityAudit.cs",
+                    "src/g1c/VisualGate.cs",
+                    "src/g1c/VisualReadiness.cs",
+                    "src/g3/NightCover.cs",
+                    "src/g3/ForestCards.cs",
+                    "src/g3/FireSurface.cs",
+                    "src/g3/FlameProof.cs",
+                    "src/g3/ChapterProof.cs",
+                    "src/g3/PrivateSettings.cs",
+                    "src/g3/Interface.cs",
+                    "src/g3/GamepadMenu.cs",
+                    "src/g3/CubTrace.cs",
+                    "src/g3/AudioTrace.cs",
+                    "src/g3/Timing.cs",
+                    "src/g3/MotionProof.cs",
+                    "src/g3/TreeProof.cs",
+                    "src/g3/Encounter.cs",
+                    "src/g3/Gameplay.cs",
+                    "src/g3/Views.cs",
+                    "src/g3/ForestStart.cs",
+                    "src/g3/ViewProbe.cs",
+                    "src/g3/MeshProof.cs",
+                    "src/g3/VisibilityProof.cs",
+                    "src/g3/LaunchFocus.cs",
+                    "src/g3/ForestBatch.cs",
+                    "src/g3/BatchStudy.cs"
+                ],
+    "sdk":  {
+                "LICENSE":  "F56FF606104D4EF18E617921A75C73AD73B5A1A1D70C69590C29DE16919E04AD",
+                "openvr_capi.h":  "C80F5733E2381AFB4012EB1625C603930388C9CC6030B8FE161AD044C35637C7",
+                "openvr_api.dll.sig":  "9FC1168C9AD923F1A8402763F195CF300492479886B504479443C57DB946BE71",
+                "openvr_api.dll":  "6FED734924B4B38FAA6417A6C711E3A78D1B162B1FD3042B7D9908EC8D41D2B5",
+                "openvr.h":  "94E5545370159C85F87CD6E15DD3739F7C919FC7A6E869F5E4ED463533A07ED0"
+            },
+    "cecil":  "C41BDB9FFD3C5F6E17D2382C1012D73703E035E3F1100245FDD4E08C8DC6EB5B"
+}

@@ -1,0 +1,12 @@
+/local/
+*.dll
+*.exe
+*.zip
+*.grt
+*.pdb
+*.log
+/.idea/
+/.vs/
+/Game/
+/Profile/
+/Session/

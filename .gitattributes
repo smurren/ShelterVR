@@ -1,0 +1,2 @@
+# Preserve exact build inputs, including embedded scripts and bindings.
+* -text

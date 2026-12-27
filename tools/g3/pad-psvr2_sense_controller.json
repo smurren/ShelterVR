@@ -1,0 +1,107 @@
+{
+    "controller_type":  "psvr2_sense_controller",
+    "name":  "Shelter VR",
+    "description":  "Shelter controller actions",
+    "bindings":  {
+                     "/actions/shelter":  {
+                                              "sources":  [
+                                                              {
+                                                                  "path":  "/user/hand/left/input/joystick",
+                                                                  "mode":  "joystick",
+                                                                  "inputs":  {
+                                                                                 "click":  {
+                                                                                               "output":  "/actions/shelter/in/leftclick"
+                                                                                           },
+                                                                                 "position":  {
+                                                                                                  "output":  "/actions/shelter/in/walk"
+                                                                                              }
+                                                                             }
+                                                              },
+                                                              {
+                                                                  "path":  "/user/hand/right/input/joystick",
+                                                                  "mode":  "joystick",
+                                                                  "inputs":  {
+                                                                                 "click":  {
+                                                                                               "output":  "/actions/shelter/in/rightclick"
+                                                                                           },
+                                                                                 "position":  {
+                                                                                                  "output":  "/actions/shelter/in/orbit"
+                                                                                              }
+                                                                             }
+                                                              },
+                                                              {
+                                                                  "path":  "/user/hand/right/input/cross",
+                                                                  "mode":  "button",
+                                                                  "inputs":  {
+                                                                                 "click":  {
+                                                                                               "output":  "/actions/shelter/in/ok"
+                                                                                           }
+                                                                             }
+                                                              },
+                                                              {
+                                                                  "path":  "/user/hand/right/input/circle",
+                                                                  "mode":  "button",
+                                                                  "inputs":  {
+                                                                                 "click":  {
+                                                                                               "output":  "/actions/shelter/in/back"
+                                                                                           }
+                                                                             }
+                                                              },
+                                                              {
+                                                                  "path":  "/user/hand/left/input/square",
+                                                                  "mode":  "button",
+                                                                  "inputs":  {
+                                                                                 "click":  {
+                                                                                               "output":  "/actions/shelter/in/square"
+                                                                                           }
+                                                                             }
+                                                              },
+                                                              {
+                                                                  "path":  "/user/hand/left/input/triangle",
+                                                                  "mode":  "button",
+                                                                  "inputs":  {
+                                                                                 "click":  {
+                                                                                               "output":  "/actions/shelter/in/triangle"
+                                                                                           }
+                                                                             }
+                                                              },
+                                                              {
+                                                                  "path":  "/user/hand/left/input/trigger",
+                                                                  "mode":  "trigger",
+                                                                  "inputs":  {
+                                                                                 "pull":  {
+                                                                                              "output":  "/actions/shelter/in/slow"
+                                                                                          }
+                                                                             }
+                                                              },
+                                                              {
+                                                                  "path":  "/user/hand/right/input/trigger",
+                                                                  "mode":  "trigger",
+                                                                  "inputs":  {
+                                                                                 "pull":  {
+                                                                                              "output":  "/actions/shelter/in/fast"
+                                                                                          }
+                                                                             }
+                                                              },
+                                                              {
+                                                                  "path":  "/user/hand/left/input/grip",
+                                                                  "mode":  "button",
+                                                                  "inputs":  {
+                                                                                 "click":  {
+                                                                                               "output":  "/actions/shelter/in/leftgrip"
+                                                                                           }
+                                                                             }
+                                                              },
+                                                              {
+                                                                  "path":  "/user/hand/right/input/grip",
+                                                                  "mode":  "button",
+                                                                  "inputs":  {
+                                                                                 "click":  {
+                                                                                               "output":  "/actions/shelter/in/rightgrip"
+                                                                                           }
+                                                                             }
+                                                              }
+                                                          ]
+                                          }
+                 }
+}
