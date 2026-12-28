@@ -1,4 +1,4 @@
-ShelterVR 1.0.0 for Windows
+ShelterVR 1.0.1 for Windows
 
 ShelterVR code is licensed under MIT (LICENSE.txt).
 Shelter and its content belong to their respective owners. No game files

@@ -2,7 +2,8 @@
 
 ## What's New
 
-- Choose from nine SteamVR controller layouts. Quest / Oculus Touch and the seven new layouts now have dedicated pause and recenter buttons.
+- Added SteamVR layouts for Valve Index, Steam Frame, HTC Vive wands, HTC Vive Cosmos, HTC Vive Focus 3, Windows Mixed Reality and Pico.
+- Updated Meta Quest / Oculus Touch bindings. Touch and all seven new layouts now have dedicated buttons for pause/resume and recentering.
 - Updated PS VR2 Sense bindings for the native PlayStation VR2 driver. Tap right Options to pause or resume. Hold both stick buttons to recenter.
 - Fixed an issue where one unbound action could disable both controllers.
 - Press **F4** during play to toggle Shelter’s original camera tint. It aligns separately with each eye and starts off each time you launch the game.

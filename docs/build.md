@@ -1,6 +1,6 @@
 # ShelterVR v1.0.1 build guide
 
-The Windows ZIP was built from [public commit `11aebe52c7a0a59413874f26b66e89f91615c303`](https://github.com/smurren/ShelterVR/commit/11aebe52c7a0a59413874f26b66e89f91615c303). The release documentation was finalized afterward. Use the build commit for provenance checks. The release tag includes the same production inputs.
+The Windows executables and embedded DLLs were built from [public commit `11aebe52c7a0a59413874f26b66e89f91615c303`](https://github.com/smurren/ShelterVR/commit/11aebe52c7a0a59413874f26b66e89f91615c303). After hardware testing, the ZIP was repackaged with an updated README, a corrected notices heading and new checksums. The binaries are byte-identical. Use the build commit and original build records for binary provenance. Use the release ZIP's own checksum and build record to verify the final package.
 
 Keep Windows security protections enabled. Stop if Windows flags a file.
 
@@ -104,7 +104,7 @@ The two mod DLL rows in the reviewed input template are placeholders. The genera
 
 ### Distribution qualification
 
-For a future authorized release, retain the reviewed full public commit and approved policy digest separately. Use a clean checkout at that revision. Development snapshots with local changes and unversioned source ZIPs cannot qualify. Use ordinary user privileges on an independently verified Windows environment with normal protections. Complete the standard NuGet package signature, timestamp, chain and revocation checks before using Cecil for qualification. Resolve any errors without trust exceptions.
+For a new binary build, retain the reviewed full public commit and approved policy digest separately. Use a clean checkout at that revision. Development snapshots with local changes and unversioned source ZIPs cannot qualify as binary builds. Use ordinary user privileges with normal Windows protections. Complete the standard NuGet package signature, timestamp, chain and revocation checks before using Cecil for qualification. Resolve any errors without trust exceptions.
 
 Before building, compare a fresh checkout with the reviewed export by relative path and SHA-256. Keep the source tree's `.gitattributes` rule for byte-exact files. Check both readiness sources, the launcher fixture pins, preparation script, manifests and controller JSON. Stop on conversion warnings affecting pinned bytes. Review the affected paths and checkout rules before retrying. Never refresh a digest simply to accept a line-ending change.
 

@@ -26,9 +26,13 @@ you launch and lasts only for that session.
 F3 also recenters. F8 switches to desktop view until restart.
 
 Keyboard, mouse and gamepads
-Use the original keyboard and mouse controls. Navigate menus with arrows,
-Enter and Escape, or point and click. On a gamepad use the left stick or
-D-pad for menus. A / Cross confirms, interacts and picks up or drops food. B / Circle goes back.
+Move with WASD and turn or adjust camera height with the mouse. Hold
+Left Ctrl to sneak or Left Shift to run. Left-click to interact, pick up
+food or drop it. Escape pauses or resumes play. Navigate menus with
+arrows, Enter and Escape, or point and click.
+
+On a gamepad use the left stick or D-pad for menus. A / Cross confirms,
+interacts and picks up or drops food. B / Circle goes back.
 Menu / Options pauses and resumes. Hold both stick buttons to recenter.
 
 Gamepads and VR controllers
@@ -36,6 +40,17 @@ Move with the left stick and use the right stick to turn and adjust camera
 height. The left trigger sneaks and the right trigger runs. VR controllers
 work together as a gamepad. Use the left stick for menus and sliders. On Vive wands
 use the trackpads instead of sticks.
+
+Camera distance
+On PS VR2 Sense, press L1 (left grip) to move the camera farther away
+or R1 (right grip) to bring it closer. Quest / Oculus Touch uses the
+left and right grips the same way. On the other seven VR layouts, use
+SteamVR's controller binding settings to assign Gamepad left bumper and
+Gamepad right bumper to buttons of your choice. With a mouse, use the
+scroll wheel. On a gamepad, use LB / RB or L1 / R1.
+
+VR controller buttons
+Tap Pause to pause or resume. Hold Recenter for about 0.65 seconds.
 
 VR controller          Confirm     Back        Pause          Recenter
 PS VR2 Sense           R Cross     R Circle    Tap R Options  L3 + R3
@@ -50,8 +65,8 @@ Pico                   A           B           Y              X
 
 L means left and R means right. Hold both stick buttons to recenter on
 any stick layout. Holding Sense Options keeps the headset's own reset.
-Sense was tested in v1.0.0. Its updated layout awaits a hardware check.
-The other eight VR defaults have not been tested on their respective devices.
+PS VR2 Sense was tested in-game with v1.0.1. The other eight layouts
+passed offline checks and still need testing on their respective devices.
 If you customized a previous layout, select the new default in SteamVR
 or add Pause and Recenter to your layout. Sense Options works separately.
 Content > Nurture uses the original real-time clock.
