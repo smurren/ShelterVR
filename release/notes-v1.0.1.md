@@ -1,39 +1,22 @@
 # ShelterVR v1.0.1
 
-**Draft — unreleased**
+## What's New
 
-Release checks are still in progress. The update and installation steps below are for the future release. For now, use [ShelterVR v1.0.0](https://github.com/smurren/ShelterVR/releases/tag/v1.0.0).
+- Choose from nine SteamVR controller layouts. Quest / Oculus Touch and the seven new layouts now have dedicated pause and recenter buttons.
+- Updated PS VR2 Sense bindings for the native PlayStation VR2 driver. Tap right Options to pause or resume. Hold both stick buttons to recenter.
+- Fixed an issue where one unbound action could disable both controllers.
+- Press **F4** during play to toggle Shelter’s original camera tint. It aligns separately with each eye and starts off each time you launch the game.
 
-Play [Shelter](https://store.steampowered.com/app/244710/Shelter/) in third-person VR with SteamVR. ShelterVR supports all five campaign chapters and Nurture.
+## Controller compatibility
 
-**Requires the Windows Steam version of Shelter (2013), build `2429448`.** The game is sold separately.
+PS VR2 Sense was tested in-game. The other eight layouts passed offline checks and await hardware testing. Keyboard, mouse and gamepad controls remain available. [Controller guide](https://github.com/smurren/ShelterVR/blob/v1.0.1/README.md#vr-motion-controllers)
 
-Press **F4** during play to toggle the original camera tint, aligned separately for each eye. It starts off and resets when you quit.
+## Install or update
 
-## Controller update
+1. Install the Windows Steam version of Shelter (2013), build `2429448`. Download `ShelterVR-1.0.1-windows.zip` from the release assets.
+2. Close Shelter. For a new install, extract the entire ZIP into a writable folder outside Steam and Program Files. To update from v1.0.0, back up `Profile` and extract over your existing mod folder.
+3. Start SteamVR, wait for your headset, then run `ShelterVR.exe`. If you use custom bindings, try the new default layout first.
 
-- Added default SteamVR layouts for Valve Index, Steam Frame, HTC Vive wands, Vive Cosmos, Vive Focus 3, Windows Mixed Reality and Pico.
-- Added pause and recenter to the Quest / Oculus Touch layout and every new layout. Hold the listed recenter button for about 0.65 seconds. PS VR2 Sense keeps its Options tap and both-stick recenter shortcut.
-- Updated the Sense layout to match the native PlayStation VR2 driver. If you use a custom layout, try the new default first.
-- An unbound optional action no longer disables the whole controller pair.
+[Player guide](https://github.com/smurren/ShelterVR/blob/v1.0.1/README.md) · [Report an issue](https://github.com/smurren/ShelterVR/issues)
 
-**Testing coverage.** Of the nine VR controller families, only PS VR2 Sense has prior hardware coverage (v1.0.0). The updated Sense layout awaits a headset check. The other eight defaults have not been tested on their respective controllers. See the [button table](../README.md#vr-motion-controllers) for each layout.
-
-**Updating from v1.0.0?** Close the game, back up `Profile`, then extract the new Windows ZIP over the existing mod folder. Start SteamVR and run **ShelterVR.exe**. If you use custom bindings, select the new default or add Pause and Recenter in SteamVR.
-
-## Installation
-
-1. Once v1.0.1 is released, download **ShelterVR-1.0.1-windows.zip** from its release assets.
-2. Extract the entire ZIP into a writable folder outside Steam and Program Files.
-3. Close Shelter. Start SteamVR and wait for your headset to be ready.
-4. Double-click **ShelterVR.exe**. It prepares a separate game copy on first launch and takes you directly into VR.
-
-ShelterVR leaves your Steam installation untouched. It imports an existing save if available, then keeps VR progress separate. To repair or remove the VR copy while keeping your saves and settings, use **ShelterVR Maintenance.exe**.
-
-See the [player guide](../README.md) for controls, compatibility, troubleshooting and known limitations.
-
-## Source code
-
-Prefer to build it yourself? Once the release is available, choose **Source code (zip)** from its assets and follow the [build guide](../docs/build.md). You can compile both ShelterVR applications without downloading our executables.
-
-ShelterVR is free and open source under the MIT License. A SHA-256 checksum and build record will accompany the Windows ZIP.
+The release assets include a SHA-256 checksum and build record for the Windows ZIP. [Build source](https://github.com/smurren/ShelterVR/commit/11aebe52c7a0a59413874f26b66e89f91615c303) · [v1.0.1 source and final documentation](https://github.com/smurren/ShelterVR/tree/v1.0.1)
